@@ -1,0 +1,51 @@
+{
+ "name": "غفرانك",
+ "short_name": "غفرانك",
+ "description": "مصحف وأذكار وسبحة ومواقيت صلاة وسجل وقضاء الصلوات",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#1f7a5a",
+ "theme_color": "#1f7a5a",
+ "categories": [
+  "lifestyle",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "المصحف",
+   "url": "./?t=quran"
+  },
+  {
+   "name": "السبحة",
+   "url": "./?t=tasbih"
+  },
+  {
+   "name": "مواقيت الصلاة",
+   "url": "./?t=prayer"
+  }
+ ]
+}
