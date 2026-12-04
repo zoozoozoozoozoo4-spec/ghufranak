@@ -82,6 +82,22 @@ section.on{animation:fi .25s ease}@keyframes fi{from{opacity:0;transform:transla
 .cc.ms::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:7px;height:7px;border-radius:50%;background:#d03a3a}
 input[type=number]{width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
 .hid{display:none!important}
+.pk{flex:2;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-weight:700;cursor:pointer}
+#pkov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end}
+#pksh{width:100%;max-height:72vh;background:var(--card);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px);animation:fi .2s}
+.pkh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bd);color:var(--pri);font-size:17px}
+.pkh button{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+#pkl{overflow-y:auto}
+.pki{display:flex;width:100%;justify-content:flex-start;gap:16px;align-items:center;padding:15px 20px;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);font-size:19px;font-weight:600;cursor:pointer}
+.pki i{width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);display:block;flex:none}
+.pki.on{color:var(--pri)}.pki.on i{border-color:var(--pri);background:radial-gradient(var(--pri) 45%,transparent 50%)}
+.pki:disabled{opacity:.3}
+.cmp{width:min(260px,70vw);aspect-ratio:1;margin:30px auto 22px;border:3px solid var(--bd);border-radius:50%;position:relative;background:radial-gradient(var(--pri2),transparent 70%)}
+.cmp::before{content:"▼";position:absolute;top:-26px;left:50%;transform:translateX(-50%);color:var(--pri)}
+#qar{position:absolute;inset:0;transition:transform .2s linear}
+#qar::before{content:"🕋";position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:34px}
+#qar::after{content:"";position:absolute;left:50%;top:52px;bottom:50%;width:4px;margin-left:-2px;background:var(--mut);border-radius:4px}
+#qar.ok::after{background:var(--pri)}
 </style>
 </head>
 <body>
@@ -152,10 +168,29 @@ input[type=number]{width:100%;padding:9px;border:1px solid var(--bd);border-radi
  <div class="card"><div class="muted" style="text-align:center" id="nxl"></div><div class="cd" id="cd">--:--:--</div></div>
  <div class="card" id="pl"></div>
  <label class="card row" style="display:flex"><span>تنبيه عند دخول وقت كل صلاة</span><input type="checkbox" id="pa" style="flex:none;width:22px;height:22px"></label>
+ <div class="card"><b>صوت الأذان</b><p class="muted" style="line-height:1.7">اختر ملف أذان من هاتفك ليعمل بدون إنترنت. بدون ملف يُستخدم تنبيه بسيط. يعمل والتطبيق مفتوح.</p>
+  <input type="file" id="adhf" accept="audio/*" style="display:none">
+  <button class="btn s" id="adhs" style="width:100%"></button>
+  <div class="row" style="margin-top:8px"><button class="btn s" id="adht">▶ تجربة</button><button class="btn s" id="adhr">🗑 إزالة</button></div></div>
  <div class="muted">الحساب فلكي تقريبي بطريقة الهيئة المعتمدة في كل دولة (مثل الهيئة المصرية لمصر وأم القرى للسعودية) ويراعي التوقيت الصيفي تلقائيًا، وقد يختلف دقائق عن تقويم بلدك.</div>
 </div>
  <div id="pv2" style="display:none"></div>
  <div id="pv3" style="display:none"></div>
+</section>
+
+<section id="qibla">
+ <div class="card" style="text-align:center">
+  <div class="muted" id="qbl"></div>
+  <div style="font-size:34px;font-weight:700;color:var(--pri);margin:6px 0" id="qbd"></div>
+  <div class="cmp"><div id="qar"></div></div>
+  <button class="btn" id="qbs" style="width:100%">🧭 تشغيل البوصلة</button>
+  <p class="muted" id="qbn" style="line-height:1.8"></p>
+ </div>
+</section>
+
+<section id="names">
+ <input type="text" id="nsq" placeholder="ابحث في الأسماء ومعانيها…" style="margin-bottom:10px">
+ <div id="nl"></div>
 </section>
 
 <section id="more">
@@ -165,6 +200,10 @@ input[type=number]{width:100%;padding:9px;border:1px solid var(--bd);border-radi
 </section>
 
 <section id="alarm">
+ <div class="card"><b>تذكير بالصلاة على النبي ﷺ</b>
+  <div class="muted" style="margin:6px 0 10px;line-height:1.7">يظهر تذكير كل فترة بين السابعة صباحًا والعاشرة مساءً، ويعمل والتطبيق مفتوح.</div>
+  <div class="chips" id="slc"></div>
+  <button class="btn s" id="slt" style="width:100%">جرّب التذكير الآن</button></div>
  <div class="card">
   <b>إضافة تنبيه</b>
   <input type="time" id="at" value="06:00" style="margin:8px 0">
@@ -184,6 +223,7 @@ input[type=number]{width:100%;padding:9px;border:1px solid var(--bd);border-radi
  <button data-t="prayer" class="hid"><b>🕋</b>المواقيت</button>
  <button data-t="alarm" class="hid"><b>⏰</b>تنبيه</button>
  <button data-t="more" id="nmore"><b>☰</b>المزيد</button>
+ <button data-t="qibla" class="hid"></button><button data-t="names" class="hid"></button>
 </nav>
 
 <script>
@@ -665,7 +705,7 @@ function pTick(){
   $('#nxl').textContent='الصلاة القادمة: '+nx[1];$('#hn').textContent=nx[1];$('#ht').textContent=fmt(t[nx[0]]);
   rem=Math.max(0,Math.round(rem));
   const cs=[rem/3600,rem%3600/60,rem%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');$('#cd').textContent=cs;$('#hc').textContent=cs;
-  if($('#pa').checked)PN.forEach(p=>{const k=y+'-'+m+'-'+d+p[0];if(nowH>=t[p[0]]&&nowH<t[p[0]]+.02&&!fired[k]){fired[k]=1;notify('حان الآن موعد صلاة '+p[1])}});
+  if($('#pa').checked)PN.forEach(p=>{const k=y+'-'+m+'-'+d+p[0];if(nowH>=t[p[0]]&&nowH<t[p[0]]+.02&&!fired[k]){fired[k]=1;adhanPlay(p[1])}});
 }
 
 /* ===== سجل الصلاة (تقويم من أول سنة استخدام) + قضاء الفوائت ===== */
@@ -673,7 +713,7 @@ const PNAMES=['الفجر','الظهر','العصر','المغرب','العشا�
 const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const WS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 const NOW=new Date(),TYR=NOW.getFullYear(),TMO=NOW.getMonth(),TDY=NOW.getDate();
-const SY=(()=>{let y=S.get("sy",0);if(!y){y=TYR;S.set("sy",y)}return y})(); // أول سنة استخدمت فيها التطبيق
+const SY=1900; // أقدم سنة في التقويم
 let PT=S.get('pt',{}),QD=S.get('qd',[0,0,0,0,0]),QDN=S.get('qdn',0),cy=TYR,cm=TMO,cd=TDY,pst=0;
 const dk=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 const stOf=k=>PT[k]||'00000';
@@ -684,12 +724,22 @@ function setSt(k,i,v){
   if(v==='2')QD[i]++;
   a[i]=v;const r=a.join('');if(r==='00000')delete PT[k];else PT[k]=r;saveP();
 }
+/* ===== نافذة اختيار بشكل التطبيق (بدل القائمة الأصلية للموبايل) ===== */
+function pick(title,opts,cur,cb){
+  const o=document.createElement('div');o.id='pkov';
+  o.innerHTML=`<div id="pksh"><div class="pkh"><b>${title}</b><button id="pkx">✕</button></div><div id="pkl">${opts.map((x,i)=>`<button class="pki${x.v===cur?' on':''}" data-i="${i}" ${x.d?'disabled':''}><i></i><span>${x.t}</span></button>`).join('')}</div></div>`;
+  document.body.appendChild(o);
+  const close=()=>o.remove();
+  o.onclick=e=>{if(e.target===o)close()};
+  o.querySelector('#pkx').onclick=close;
+  o.querySelectorAll('.pki').forEach(b=>b.onclick=()=>{close();cb(opts[+b.dataset.i].v)});
+  const a=o.querySelector('.pki.on');if(a)a.scrollIntoView({block:'center'});
+}
 function drawCal(){
   const first=(new Date(cy,cm,1).getDay()+1)%7,dim=new Date(cy,cm+1,0).getDate(),cur=cy===TYR&&cm===TMO;
   const last=cur?TDY:dim;let full=0;
   for(let d=1;d<=last;d++)if(stOf(dk(cy,cm,d))==='11111')full++;
-  const yrs=[];for(let y=TYR;y>=SY;y--)yrs.push(`<option ${y===cy?'selected':''}>${y}</option>`);
-  let h=`<div class="row" style="margin-bottom:8px"><button class="btn s" id="cp" style="flex:none">→</button><select id="cmo">${MN.map((n,i)=>`<option value="${i}" ${i===cm?'selected':''} ${cy===TYR&&i>TMO?'disabled':''}>${n}</option>`).join('')}</select><select id="cyr">${yrs.join('')}</select><button class="btn s" id="cn" style="flex:none">←</button></div>`;
+  let h=`<div class="row" style="margin-bottom:8px"><button class="btn s" id="cp" style="flex:none">→</button><button class="pk" id="cmo">${MN[cm]} ▾</button><button class="pk" id="cyr">${cy} ▾</button><button class="btn s" id="cn" style="flex:none">←</button></div>`;
   h+=`<div class="muted" style="text-align:center;margin-bottom:8px">✓ ${ad(full)} يوم مكتمل من ${ad(last)}</div><div class="cal">`+WS.map(w=>`<div class="muted" style="text-align:center;font-size:clamp(9px,2.9vw,12px);white-space:nowrap">${w}</div>`).join('');
   for(let i=0;i<first;i++)h+='<div></div>';
   for(let d=1;d<=dim;d++){
@@ -700,8 +750,8 @@ function drawCal(){
   const fix=()=>{if(cy<SY){cy=SY;cm=0}if(cy>TYR||(cy===TYR&&cm>TMO)){cy=TYR;cm=TMO}cd=Math.min(cd,new Date(cy,cm+1,0).getDate());if(cy===TYR&&cm===TMO)cd=Math.min(cd,TDY);drawCal()};
   $('#cp').onclick=()=>{cm--;if(cm<0){cm=11;cy--}fix()};
   $('#cn').onclick=()=>{cm++;if(cm>11){cm=0;cy++}fix()};
-  $('#cmo').onchange=e=>{cm=+e.target.value;fix()};
-  $('#cyr').onchange=e=>{cy=+e.target.value;fix()};
+  $('#cmo').onclick=()=>pick('الشهر',MN.map((n,i)=>({v:i,t:n,d:cy===TYR&&i>TMO})),cm,v=>{cm=v;fix()});
+  $('#cyr').onclick=()=>{const o=[];for(let y=TYR;y>=SY;y--)o.push({v:y,t:String(y)});pick('السنة',o,cy,v=>{cy=v;fix()})};
   document.querySelectorAll('.cc[data-d]').forEach(c=>c.onclick=()=>{cd=+c.dataset.d;drawCal()});
   drawDay();
 }
@@ -764,6 +814,8 @@ const MI=[
  ['⏰','التنبيهات','تذكير بالأذكار والورد والصلاة',()=>gotab('alarm')],
  ['⭐','أدعيتي المفضلة','ما حفظته من الأذكار والأدعية',()=>{gotab('duas');dcat='⭐ المفضلة';drawD()}],
  ['🔖','علامات المصحف','الآيات التي علّمت عليها',()=>{gotab('quran');tab='علامات';$('#qread').style.display='none';$('#qhome').style.display='block';drawTabs();drawList()}],
+ ['🧭','اتجاه القبلة','بوصلة حسب موقعك',()=>{gotab('qibla');qbDraw()}],
+ ['📜','أسماء الله الحسنى','٩٩ اسمًا بمعانيها',()=>gotab('names')],
  ['🌓','الوضع الليلي','تبديل فاتح / داكن',()=>$('#th').click()],
  ['💾','نسخة احتياطية','حفظ بياناتك في ملف',exportBackup],
  ['📥','استيراد نسخة احتياطية','استرجاع بياناتك من ملف',()=>$('#bimp').click()]
@@ -771,7 +823,186 @@ const MI=[
 $('#mlist').innerHTML=MI.map((m,i)=>`<button class="it" data-m="${i}"><span class="num" style="font-size:18px">${m[0]}</span><span style="flex:1">${m[1]}<div class="muted">${m[2]}</div></span><span class="muted">‹</span></button>`).join('');
 document.querySelectorAll('#mlist [data-m]').forEach(b=>b.onclick=()=>MI[+b.dataset.m][3]());
 $('#bimp').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};
-document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>$('#nmore').classList.toggle('on',['prayer','alarm','more'].includes(b.dataset.t))));
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>$('#nmore').classList.toggle('on',['prayer','alarm','more','qibla','names'].includes(b.dataset.t))));
+
+/* ===== القبلة ===== */
+const KAABA=[21.4225,39.8262];
+function qbBearing(lat,lng){
+  const R=Math.PI/180,p1=lat*R,p2=KAABA[0]*R,dl=(KAABA[1]-lng)*R;
+  return(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/R+360)%360;
+}
+let qbH=null;
+function qbDraw(){
+  const L=getLoc(),b=qbBearing(L.lat,L.lng),rot=qbH==null?b:(b-qbH+360)%360,ok=qbH!=null&&(rot<6||rot>354);
+  $('#qbl').textContent='الموقع: '+L.n;
+  $('#qbd').textContent=ad(Math.round(b))+'° من الشمال';
+  $('#qar').style.transform='rotate('+rot+'deg)';$('#qar').classList.toggle('ok',ok);
+  $('#qbn').textContent=qbH==null?'السهم يبيّن اتجاه القبلة بالنسبة للشمال. شغّل البوصلة ليدور مع حركة هاتفك.':ok?'✓ أنت باتجاه القبلة':'أدر هاتفك حتى يصير السهم لأعلى';
+}
+function qbOri(e){
+  let h=null;
+  if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;
+  else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null)h=(360-e.alpha)%360;
+  if(h==null)return;qbH=h;qbDraw();
+}
+function qbStart(){
+  const go=()=>{
+    addEventListener('deviceorientationabsolute',qbOri,true);addEventListener('deviceorientation',qbOri,true);
+    $('#qbs').textContent='✓ البوصلة تعمل';toast('ضع الهاتف أفقيًا وحرّكه على شكل ٨ لمعايرة البوصلة',4500);
+    setTimeout(()=>{if(qbH==null)toast('جهازك لا يرسل بيانات البوصلة. اعتمد على الزاوية المكتوبة مع بوصلة هاتفك',5000)},3000);
+  };
+  try{
+    if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>r==='granted'?go():toast('لم يُسمح بالوصول للبوصلة',3000)).catch(()=>toast('تعذّر تشغيل البوصلة',3000));
+    else go();
+  }catch(e){toast('البوصلة غير مدعومة في هذا الجهاز',3000)}
+}
+$('#qbs').onclick=qbStart;
+
+/* ===== صوت الأذان (ملف تختاره من هاتفك، يعمل بدون إنترنت) ===== */
+let ADH=null,adAudio=null;
+function adhUI(){$('#adhs').textContent=ADH?'✓ تم اختيار صوت الأذان — تغيير':'🔔 اختر ملف الأذان من هاتفك';}
+idbGet('adhan').then(b=>{ADH=b||null;adhUI()});adhUI();
+$('#adhs').onclick=()=>$('#adhf').click();
+$('#adhf').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{await idbSet('adhan',f);ADH=f;adhUI();toast('تم حفظ صوت الأذان ✓',2000)}catch(x){toast('تعذّر حفظ الملف',3000)}
+  e.target.value='';
+};
+$('#adhr').onclick=async()=>{try{await idbSet('adhan',null)}catch(e){}ADH=null;adhUI();toast('تمت إزالة صوت الأذان',2000)};
+function adhanPlay(name){
+  const m='حان الآن موعد صلاة '+name;
+  if(!ADH)return notify(m);
+  toast('🔔 '+m+' (اضغط لإيقاف الصوت)',20000);
+  try{if(adAudio){adAudio.pause();URL.revokeObjectURL(adAudio.src)}adAudio=new Audio(URL.createObjectURL(ADH));adAudio.play().catch(()=>notify(m))}catch(e){notify(m)}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('غفرانك',{body:m})}catch(e){}
+}
+$('#adht').onclick=()=>ADH?adhanPlay('(تجربة)'):beep();
+$('#toast').addEventListener('click',()=>{try{adAudio&&adAudio.pause()}catch(e){}});
+
+/* ===== تذكير بالصلاة على النبي ﷺ ===== */
+const SLO=[[0,'إيقاف'],[15,'كل ١٥ دقيقة'],[30,'كل ٣٠ دقيقة'],[60,'كل ساعة'],[120,'كل ساعتين']];
+function drawSL(){
+  const m=S.get('sl',0);
+  $('#slc').innerHTML=SLO.map(o=>`<button class="chip ${o[0]===m?'on':''}" data-sl="${o[0]}">${o[1]}</button>`).join('');
+  document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{S.set('sl',+b.dataset.sl);S.set('sll',Date.now());drawSL()});
+}
+function soft(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=528;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.2,AC.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.8);o.start();o.stop(AC.currentTime+.85)}catch(e){}}
+function salawat(){soft();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}toast('اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ',8000)}
+function slTick(){
+  const m=S.get('sl',0);if(!m)return;
+  const h=new Date().getHours();if(h<7||h>=22)return;
+  if(Date.now()-S.get('sll',0)<m*60000)return;
+  S.set('sll',Date.now());salawat();
+}
+$('#slt').onclick=salawat;drawSL();
+
+/* ===== أسماء الله الحسنى ===== */
+const NAMES=`الله|الإله المعبود وحده، المستحق للعبادة
+الرحمن|ذو الرحمة الواسعة التي وسعت كل شيء
+الرحيم|الذي يوصل رحمته لعباده المؤمنين
+الملك|المالك لكل شيء، المتصرف فيه
+القدوس|المنزّه عن كل نقص وعيب
+السلام|السالم من كل عيب ونقص
+المؤمن|المصدّق لرسله، والمؤمِّن لعباده من ظلمه
+المهيمن|الرقيب الشاهد على كل شيء
+العزيز|الغالب الذي لا يُغلب
+الجبار|الذي يجبر الكسير، القاهر لخلقه
+المتكبر|المتعالي عن صفات الخلق
+الخالق|المقدّر للأشياء، المبدع لها
+البارئ|الموجد للخلق من العدم
+المصور|الذي يعطي كل مخلوق صورته
+الغفار|كثير المغفرة، يستر الذنوب
+القهار|الغالب لكل شيء، الخاضع له كل شيء
+الوهاب|كثير العطاء بلا مقابل
+الرزاق|المتكفل بأرزاق جميع المخلوقات
+الفتاح|الذي يفتح أبواب الرحمة والرزق، ويحكم بين عباده
+العليم|الذي أحاط علمه بكل شيء
+القابض|الذي يقبض الرزق والأرواح بحكمته
+الباسط|الذي يبسط الرزق لمن يشاء
+الخافض|الذي يخفض من يشاء بعدله
+الرافع|الذي يرفع من يشاء بفضله
+المعز|الذي يهب العزة لمن يشاء
+المذل|الذي يُذلّ من يشاء بعدله
+السميع|الذي يسمع كل الأصوات
+البصير|الذي يرى كل شيء
+الحكم|الحاكم الذي لا معقّب لحكمه
+العدل|المنزّه عن الظلم، الحاكم بالحق
+اللطيف|الرفيق بعباده، العالم بدقائق الأمور
+الخبير|العالم ببواطن الأمور وخفاياها
+الحليم|الذي لا يعجل بالعقوبة مع القدرة عليها
+العظيم|المتصف بالعظمة والجلال
+الغفور|الستّار لذنوب عباده، كثير المغفرة
+الشكور|يقبل القليل من العمل ويجزي عليه الكثير
+العلي|المرتفع بذاته وقدره وقهره
+الكبير|ذو الكبرياء والعظمة
+الحفيظ|الحافظ لخلقه ولأعمالهم
+المقيت|المقتدر الذي يوصل القوت لكل مخلوق
+الحسيب|الكافي، والمحاسب لعباده
+الجليل|ذو الجلال والعظمة
+الكريم|كثير الخير والعطاء
+الرقيب|المراقب لكل شيء، الحافظ له
+المجيب|الذي يجيب دعاء من دعاه
+الواسع|الذي وسع علمه ورحمته وعطاؤه كل شيء
+الحكيم|الذي يضع الأمور في مواضعها
+الودود|المحب لأوليائه، المحبوب منهم
+المجيد|ذو المجد والكرم والعظمة
+الباعث|الذي يبعث الخلق يوم القيامة
+الشهيد|المطّلع على كل شيء، لا يغيب عنه شيء
+الحق|الموجود حقًّا، الثابت الذي لا يتغير
+الوكيل|الكفيل بعباده، القائم بأمورهم
+القوي|ذو القوة التامة
+المتين|الشديد الذي لا يلحقه ضعف
+الولي|الناصر والمتولي لأمور عباده المؤمنين
+الحميد|المستحق للحمد والثناء
+المحصي|الذي أحصى كل شيء عددًا وعلمًا
+المبدئ|الذي بدأ الخلق من غير مثال سابق
+المعيد|الذي يعيد الخلق بعد فنائه
+المحيي|الذي يهب الحياة
+المميت|الذي يقدّر الموت على من يشاء
+الحي|الدائم الحياة، الذي لا يموت
+القيوم|القائم بنفسه، المقيم لغيره
+الواجد|الغني الذي لا يعوزه شيء
+الماجد|الواسع الكرم والمجد
+الواحد|المتفرد بالألوهية، لا شريك له
+الصمد|الذي تقصده الخلائق في حوائجها
+القادر|ذو القدرة على كل شيء
+المقتدر|التام القدرة الذي لا يعجزه شيء
+المقدم|الذي يقدّم من يشاء ويرفعه
+المؤخر|الذي يؤخر من يشاء بحكمته
+الأول|الذي ليس قبله شيء
+الآخر|الذي ليس بعده شيء
+الظاهر|الذي ليس فوقه شيء
+الباطن|الذي ليس دونه شيء
+الوالي|المالك للأشياء، المتصرف فيها
+المتعالي|المنزّه عن النقائص، العالي على خلقه
+البر|كثير الإحسان إلى خلقه
+التواب|الذي يقبل توبة عباده ويوفقهم لها
+المنتقم|الذي ينتقم من العصاة المصرّين بعدله
+العفو|الذي يمحو الذنوب ويتجاوز عنها
+الرؤوف|شديد الرحمة والرفق بعباده
+مالك الملك|المتصرف في ملكه كيف يشاء
+ذو الجلال والإكرام|المستحق للتعظيم، والمكرِم لأهل طاعته
+المقسط|العادل في حكمه، المنصف للمظلوم
+الجامع|الذي يجمع الخلق ليوم الحساب
+الغني|الذي لا يحتاج لأحد، وكل أحد محتاج إليه
+المغني|الذي يغني من يشاء من عباده
+المانع|الذي يمنع العطاء حكمةً وعدلًا
+الضار|الذي يقدّر الضر لمن يشاء حكمةً وعدلًا
+النافع|الذي يقدّر النفع لمن يشاء
+النور|الذي ينوّر السماوات والأرض ويهدي بنوره
+الهادي|الذي يهدي من يشاء إلى الحق
+البديع|الذي أبدع الخلق على غير مثال
+الباقي|الدائم الذي لا يفنى
+الوارث|الباقي بعد فناء الخلق
+الرشيد|الذي أرشد الخلق إلى ما فيه صلاحهم
+الصبور|الذي لا يعاجل العصاة بالعقوبة`.split('\n').map(l=>l.split('|'));
+function drawN(){
+  const q=norm($('#nsq').value.trim());
+  $('#nl').innerHTML=NAMES.map((n,i)=>({n,i})).filter(x=>!q||norm(x.n[0]).includes(q)||norm(x.n[1]).includes(q))
+   .map(x=>`<div class="card" style="display:flex;gap:12px;align-items:center"><span class="num">${ad(x.i+1)}</span><div style="flex:1"><div style="font-family:Amiri,serif;font-size:25px;color:var(--pri)">${x.n[0]}</div><div class="muted" style="font-size:15px;line-height:1.7">${x.n[1]}</div></div></div>`).join('')
+   +'<p class="muted" style="text-align:center;line-height:1.8">القائمة المشهورة للأسماء، وقد اختلف أهل العلم في تعيين بعضها. المعاني مختصرة، فيُرجى مراجعتها قبل الاعتماد عليها.</p>';
+}
+$('#nsq').oninput=drawN;drawN();
 
 /* ===== المنبه ===== */
 let AL=S.get('alarms',[]);
@@ -813,7 +1044,7 @@ function drawH(){
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySelector('#nav [data-t="'+b.dataset.go+'"]').click());
 $('header h1').onclick=()=>document.querySelector('#nav [data-t="home"]').click();
 drawH();setInterval(drawH,60000);
-setInterval(()=>{pTick();aTick()},1000);
+setInterval(()=>{pTick();aTick();slTick()},1000);
 </script>
 <script>
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
